@@ -1,2 +1,28 @@
 # myanmar-subtitle-tools
-Render Myanmar subtitle cues as transparent PNG overlays with correct text shaping (Pillow + libraqm)
+
+Render subtitle cues as **full-frame transparent PNG overlays** with correct Myanmar text shaping, ready to composite onto video with FFmpeg.
+
+Burning Myanmar subtitles with generic subtitle renderers often breaks text shaping (stacked characters, kinzi, medials render incorrectly). This tool draws each cue with Pillow + libraqm (HarfBuzz shaping), splitting Latin runs into a Latin font because many Myanmar fonts have no Latin glyphs.
+
+## Features
+
+- Parses SRT files (UTF-8)
+- One transparent PNG per cue, sized to the video frame
+- Correct Myanmar shaping via libraqm
+- Mixed Myanmar/Latin lines handled with per-script font runs on a shared baseline
+- Long cues wrap instead of shrinking the font
+
+## Usage
+
+```bash
+pip install Pillow
+python render_cues.py subtitles.srt --out cues/ --width 1920 --height 1080 \
+    --font-myanmar /path/to/NotoSansMyanmar-Bold.ttf \
+    --font-latin /path/to/NotoSans-Bold.ttf
+```
+
+Then composite with FFmpeg using per-cue overlays (see `examples/ffmpeg_overlay.md`).
+
+## License
+
+MIT
