@@ -30,5 +30,13 @@ class RenderCuesTests(unittest.TestCase):
         self.assertTrue(any(is_my for is_my, _ in runs))
         self.assertTrue(any(not is_my and "Andromeda" in run for is_my, run in runs))
 
+
+class SampleSrtTests(unittest.TestCase):
+    def test_bundled_sample_parses(self):
+        path = os.path.join(os.path.dirname(__file__), "..", "examples", "sample.srt")
+        cues = parse_srt(path)
+        self.assertEqual(len(cues), 3)
+        self.assertIn("Andromeda", cues[1])
+
 if __name__ == "__main__":
     unittest.main()
