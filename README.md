@@ -27,6 +27,17 @@ to adjust multi-line spacing.
 
 Then composite with FFmpeg using per-cue overlays (see `examples/ffmpeg_overlay.md`).
 
+## Sample
+
+Try it with the bundled mixed Myanmar/Latin sample:
+
+```bash
+python render_cues.py examples/sample.srt --out cues/ \
+    --width 1920 --height 1080 \
+    --font-myanmar /path/to/NotoSansMyanmar-Bold.ttf \
+    --font-latin /path/to/NotoSans-Bold.ttf
+```
+
 ## License
 
 MIT
