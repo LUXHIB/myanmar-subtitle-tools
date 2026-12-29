@@ -10,7 +10,8 @@ Burning Myanmar subtitles with generic subtitle renderers often breaks text shap
 - One transparent PNG per cue, sized to the video frame
 - Correct Myanmar shaping via libraqm
 - Mixed Myanmar/Latin lines handled with per-script font runs on a shared baseline
-- Long cues wrap instead of shrinking the font
+- Long cues wrap instead of shrinking the font or overflowing the frame
+- Explicit SRT line breaks are preserved
 
 ## Usage
 
@@ -20,6 +21,9 @@ python render_cues.py subtitles.srt --out cues/ --width 1920 --height 1080 \
     --font-myanmar /path/to/NotoSansMyanmar-Bold.ttf \
     --font-latin /path/to/NotoSans-Bold.ttf
 ```
+
+Use `--max-width-ratio` to change the safe text width and `--line-spacing`
+to adjust multi-line spacing.
 
 Then composite with FFmpeg using per-cue overlays (see `examples/ffmpeg_overlay.md`).
 
