@@ -41,3 +41,27 @@ python render_cues.py examples/sample.srt --out cues/ \
 ## License
 
 MIT
+
+## Preview
+
+Cue 2 of the bundled sample, rendered as a transparent overlay and composited
+on a dark background for visibility:
+
+![Rendered preview of sample cue 2](examples/preview.png)
+
+## Setup notes
+
+Rendering requires a Pillow build with libraqm support (the script exits with
+an explanatory error otherwise). The official Pillow wheels bundle libraqm;
+verify your install with:
+
+```bash
+python -c "from PIL import features; print(features.check('raqm'))"
+```
+
+Unit tests run in CI on every push and pull request
+(`.github/workflows/tests.yml`), and locally with:
+
+```bash
+python -m unittest discover -s tests -v
+```
